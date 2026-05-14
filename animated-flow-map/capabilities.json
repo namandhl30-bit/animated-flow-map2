@@ -1,0 +1,114 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Origin Latitude",
+      "name": "originLatitude",
+      "kind": "Measure",
+      "description": "Latitude of the origin/source point"
+    },
+    {
+      "displayName": "Origin Longitude",
+      "name": "originLongitude",
+      "kind": "Measure",
+      "description": "Longitude of the origin/source point"
+    },
+    {
+      "displayName": "Destination Latitude",
+      "name": "destinationLatitude",
+      "kind": "Measure",
+      "description": "Latitude of the destination point"
+    },
+    {
+      "displayName": "Destination Longitude",
+      "name": "destinationLongitude",
+      "kind": "Measure",
+      "description": "Longitude of the destination point"
+    },
+    {
+      "displayName": "Flow Value",
+      "name": "flowValue",
+      "kind": "Measure",
+      "description": "Numeric value controlling arc thickness and particle count (optional)"
+    },
+    {
+      "displayName": "Route Label",
+      "name": "routeLabel",
+      "kind": "GroupingOrMeasure",
+      "description": "Label shown on hover for each flow route (optional)"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "originLatitude":      { "max": 1 },
+          "originLongitude":     { "max": 1 },
+          "destinationLatitude": { "max": 1 },
+          "destinationLongitude":{ "max": 1 },
+          "flowValue":           { "max": 1 },
+          "routeLabel":          { "max": 1 }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            { "for": { "in": "originLatitude" } },
+            { "for": { "in": "originLongitude" } },
+            { "for": { "in": "destinationLatitude" } },
+            { "for": { "in": "destinationLongitude" } },
+            { "for": { "in": "flowValue" } },
+            { "for": { "in": "routeLabel" } }
+          ],
+          "dataReductionAlgorithm": {
+            "top": { "count": 2000 }
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "mapSettings": {
+      "displayName": "Map Settings",
+      "properties": {
+        "mapStyle": {
+          "displayName": "Map Style",
+          "type": {
+            "enumeration": [
+              { "value": "dark",      "displayName": "Dark" },
+              { "value": "light",     "displayName": "Light" },
+              { "value": "satellite", "displayName": "Satellite" }
+            ]
+          }
+        }
+      }
+    },
+    "flowSettings": {
+      "displayName": "Flow Settings",
+      "properties": {
+        "flowColor": {
+          "displayName": "Flow Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "animationSpeed": {
+          "displayName": "Animation Speed",
+          "type": {
+            "enumeration": [
+              { "value": "slow",   "displayName": "Slow" },
+              { "value": "medium", "displayName": "Medium" },
+              { "value": "fast",   "displayName": "Fast" }
+            ]
+          }
+        },
+        "showLabels": {
+          "displayName": "Show Labels on Hover",
+          "type": { "bool": {} }
+        }
+      }
+    }
+  },
+  "supportsHighlight": false,
+  "supportsKeyboardFocus": false,
+  "sorting": {
+    "default": {}
+  }
+}
