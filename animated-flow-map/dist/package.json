@@ -1,0 +1,17 @@
+{
+		"version": "1.0.0.5",
+		"author": {"name":"Naman Nagpal","email":"naman.nagpal@dhl.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/animatedFlowMapV2_1782802869071.pbiviz.json"
+			}
+		],
+		"visual": {"name":"animatedFlowMapV2","displayName":"Animated Flow Map V2","guid":"animatedFlowMapV2_1782802869071","visualClassName":"AnimatedFlowMap","version":"1.0.0.5","description":"Animated origin-to-destination flow map using lat/lng coordinates with glowing arc animations","supportUrl":"https://github.com","gitHubUrl":""},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

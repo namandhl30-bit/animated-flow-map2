@@ -1,18 +1,20 @@
 {
   "visual": {
-    "name": "animatedFlowMap",
-    "displayName": "Animated Flow Map",
-    "guid": "animatedFlowMap1A2B3C4D5E6F748596A0",
+    "name": "animatedFlowMapV2",
+    "displayName": "Animated Flow Map V2",
+    "guid": "animatedFlowMapV2_1782802869071",
     "visualClassName": "AnimatedFlowMap",
-    "version": "1.0.0",
+    "version": "1.0.0.5",
     "description": "Animated origin-to-destination flow map using lat/lng coordinates with glowing arc animations",
-    "supportUrl": "",
-    "gitHubUrl": ""
+    "supportUrl": "https://github.com",
+    "gitHubUrl": "",
+    "supportsLandingPage": false,
+    "supportsEmptyDataView": true
   },
   "apiVersion": "5.3.0",
   "author": {
-    "name": "Custom Visual Developer",
-    "email": "dev@example.com"
+    "name": "Naman Nagpal",
+    "email": "naman.nagpal@dhl.com"
   },
   "assets": {
     "icon": "assets/icon.png"

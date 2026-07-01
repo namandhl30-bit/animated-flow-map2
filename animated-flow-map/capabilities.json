@@ -3,64 +3,104 @@
     {
       "displayName": "Origin Latitude",
       "name": "originLatitude",
-      "kind": "Measure",
-      "description": "Latitude of the origin/source point"
+      "kind": "Grouping"
     },
     {
       "displayName": "Origin Longitude",
       "name": "originLongitude",
-      "kind": "Measure",
-      "description": "Longitude of the origin/source point"
+      "kind": "Grouping"
     },
     {
       "displayName": "Destination Latitude",
       "name": "destinationLatitude",
-      "kind": "Measure",
-      "description": "Latitude of the destination point"
+      "kind": "Grouping"
     },
     {
       "displayName": "Destination Longitude",
       "name": "destinationLongitude",
-      "kind": "Measure",
-      "description": "Longitude of the destination point"
+      "kind": "Grouping"
     },
     {
       "displayName": "Flow Value",
       "name": "flowValue",
-      "kind": "Measure",
-      "description": "Numeric value controlling arc thickness and particle count (optional)"
+      "kind": "Measure"
     },
     {
       "displayName": "Route Label",
       "name": "routeLabel",
-      "kind": "GroupingOrMeasure",
-      "description": "Label shown on hover for each flow route (optional)"
+      "kind": "Grouping"
+    },
+    {
+      "displayName": "Origin City Name",
+      "name": "originCity",
+      "kind": "Grouping"
+    },
+    {
+      "displayName": "Destination City Name",
+      "name": "destCity",
+      "kind": "Grouping"
+    },
+    {
+      "displayName": "Legend Category",
+      "name": "legendCategory",
+      "kind": "Grouping"
     }
   ],
   "dataViewMappings": [
     {
-      "conditions": [
-        {
-          "originLatitude":      { "max": 1 },
-          "originLongitude":     { "max": 1 },
-          "destinationLatitude": { "max": 1 },
-          "destinationLongitude":{ "max": 1 },
-          "flowValue":           { "max": 1 },
-          "routeLabel":          { "max": 1 }
-        }
-      ],
       "table": {
         "rows": {
           "select": [
-            { "for": { "in": "originLatitude" } },
-            { "for": { "in": "originLongitude" } },
-            { "for": { "in": "destinationLatitude" } },
-            { "for": { "in": "destinationLongitude" } },
-            { "for": { "in": "flowValue" } },
-            { "for": { "in": "routeLabel" } }
+            {
+              "for": {
+                "in": "originLatitude"
+              }
+            },
+            {
+              "for": {
+                "in": "originLongitude"
+              }
+            },
+            {
+              "for": {
+                "in": "destinationLatitude"
+              }
+            },
+            {
+              "for": {
+                "in": "destinationLongitude"
+              }
+            },
+            {
+              "for": {
+                "in": "flowValue"
+              }
+            },
+            {
+              "for": {
+                "in": "routeLabel"
+              }
+            },
+            {
+              "for": {
+                "in": "originCity"
+              }
+            },
+            {
+              "for": {
+                "in": "destCity"
+              }
+            },
+            {
+              "for": {
+                "in": "legendCategory"
+              }
+            }
           ],
           "dataReductionAlgorithm": {
-            "top": { "count": 2000 }
+            "top": {
+              "count": 200000
+            }
           }
         }
       }
@@ -74,9 +114,22 @@
           "displayName": "Map Style",
           "type": {
             "enumeration": [
-              { "value": "dark",      "displayName": "Dark" },
-              { "value": "light",     "displayName": "Light" },
-              { "value": "satellite", "displayName": "Satellite" }
+              {
+                "value": "light",
+                "displayName": "Light"
+              },
+              {
+                "value": "dark",
+                "displayName": "Dark"
+              },
+              {
+                "value": "satellite",
+                "displayName": "Satellite"
+              },
+              {
+                "value": "streets",
+                "displayName": "Streets"
+              }
             ]
           }
         }
@@ -86,26 +139,370 @@
       "displayName": "Flow Settings",
       "properties": {
         "flowColor": {
-          "displayName": "Flow Color",
-          "type": { "fill": { "solid": { "color": true } } }
+          "displayName": "Arc Color (no legend)",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
         },
         "animationSpeed": {
           "displayName": "Animation Speed",
           "type": {
             "enumeration": [
-              { "value": "slow",   "displayName": "Slow" },
-              { "value": "medium", "displayName": "Medium" },
-              { "value": "fast",   "displayName": "Fast" }
+              {
+                "value": "slow",
+                "displayName": "Slow"
+              },
+              {
+                "value": "medium",
+                "displayName": "Medium"
+              },
+              {
+                "value": "fast",
+                "displayName": "Fast"
+              }
             ]
           }
         },
+        "animate": {
+          "displayName": "Animate Flows",
+          "type": {
+            "bool": true
+          }
+        },
+        "particleColor": {
+          "displayName": "Particle/Arrow Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "lineStyle": {
+          "displayName": "Line Style",
+          "type": {
+            "enumeration": [
+              {
+                "value": "straight",
+                "displayName": "Straight"
+              },
+              {
+                "value": "arc",
+                "displayName": "Arc"
+              }
+            ]
+          }
+        },
+        "lineOpacity": {
+          "displayName": "Line Opacity (1-100)",
+          "type": {
+            "numeric": true
+          }
+        },
+        "originShape": {
+          "displayName": "Origin Marker Shape",
+          "type": {
+            "enumeration": [
+              {
+                "value": "circle",
+                "displayName": "Circle"
+              },
+              {
+                "value": "triangle",
+                "displayName": "Triangle"
+              },
+              {
+                "value": "warehouse",
+                "displayName": "Warehouse (Square)"
+              }
+            ]
+          }
+        },
+        "originSize": {
+          "displayName": "Origin Marker Size",
+          "type": {
+            "numeric": true
+          }
+        },
+        "originColor": {
+          "displayName": "Origin Marker Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "showOrigin": {
+          "displayName": "Show Origin Markers",
+          "type": {
+            "bool": true
+          }
+        },
+        "bubbleSize": {
+          "displayName": "Destination Bubble Size",
+          "type": {
+            "numeric": true
+          }
+        },
+        "destColor": {
+          "displayName": "Destination Bubble Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "showDest": {
+          "displayName": "Show Destination Markers",
+          "type": {
+            "bool": true
+          }
+        },
         "showLabels": {
-          "displayName": "Show Labels on Hover",
-          "type": { "bool": {} }
+          "displayName": "Show Tooltips on Hover",
+          "type": {
+            "bool": true
+          }
+        },
+        "minLineWidth": {
+          "displayName": "Min Line Width",
+          "type": {
+            "numeric": true
+          }
+        },
+        "maxLineWidth": {
+          "displayName": "Max Line Width",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "legendColors": {
+      "displayName": "Legend Category Colors",
+      "properties": {
+        "cat0": {
+          "displayName": "Category 1 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat1": {
+          "displayName": "Category 2 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat2": {
+          "displayName": "Category 3 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat3": {
+          "displayName": "Category 4 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat4": {
+          "displayName": "Category 5 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat5": {
+          "displayName": "Category 6 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat6": {
+          "displayName": "Category 7 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat7": {
+          "displayName": "Category 8 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat8": {
+          "displayName": "Category 9 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat9": {
+          "displayName": "Category 10 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat10": {
+          "displayName": "Category 11 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat11": {
+          "displayName": "Category 12 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat12": {
+          "displayName": "Category 13 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat13": {
+          "displayName": "Category 14 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat14": {
+          "displayName": "Category 15 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat15": {
+          "displayName": "Category 16 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat16": {
+          "displayName": "Category 17 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat17": {
+          "displayName": "Category 18 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat18": {
+          "displayName": "Category 19 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "cat19": {
+          "displayName": "Category 20 Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
         }
       }
     }
   },
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": true,
+      "parameters": [
+        "https://api.mapbox.com",
+        "https://events.mapbox.com"
+      ]
+    }
+  ],
   "supportsHighlight": false,
   "supportsKeyboardFocus": false,
   "sorting": {

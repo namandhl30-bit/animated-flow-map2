@@ -6,12 +6,12 @@
     "lib": ["ES6", "DOM"],
     "strict": false,
     "noImplicitAny": false,
-    "suppressImplicitAnyIndexErrors": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "outDir": "./dist",
     "sourceMap": true
   },
+  "files": ["src/visual.ts"],
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
